@@ -39,7 +39,7 @@
   "sameAs":["https://www.linkedin.com/in/dhairya-mittal-95b875219/","https://github.com/dhairyamittal8"]}
 ]}
 </script>
-<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{
   --bg:#faf9f6; --bg-2:#f1efe9; --card:#ffffff; --ink:#141413; --ink-2:#4b4b46; --ink-3:#64645d; --line:#e3e1da; --line-2:#ceccc3;
@@ -301,8 +301,8 @@ dialog.cmd::backdrop{background:rgba(10,12,18,.38);backdrop-filter:blur(2px)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.card,.tile,.paper-feature,.sheet,.hero .photo,.dot{transition:none;animation:none}#aura{display:none}}
 @media print{
   body{background:#fff;color:#111;font-size:11pt}
@@ -549,7 +549,9 @@ const PROJECTS = [
      'Price-comparison strategy beat the final closing market price on 72.5% of 193 test bets.',
      'Backed by a 1,600+ automated test suite ensuring reproducibility and numerical integrity.'
    ],
-   links:[['View on GitHub','https://github.com/dhairyamittal8/soccer_quant',true]]}, title:'FwdMD', year:'Nov 2026 – Present', status:['live','4 Languages'], cat:['ai','web'],
+   links:[['View on GitHub','https://github.com/dhairyamittal8/soccer_quant',true]]},
+
+  {id:'fwdmd', title:'FwdMD', year:'Nov 2026 – Present', status:['live','4 Languages'], cat:['ai','web'],
    line:'Health-rumor fact-checker in four Indian languages across web, Telegram, and WhatsApp.',
    tags:['Next.js','TypeScript','Vercel'],
    role:'Creator · Open Source (GitHub)',
@@ -562,7 +564,10 @@ const PROJECTS = [
      'Deployed on Vercel with a TypeScript and Next.js stack.',
      'Evaluated against 199 real fact-checked health rumors, achieving high precision with explicit abstention.'
    ],
-   links:[['Live App','https://fwdmd-brown.vercel.app',true],['GitHub','https://github.com/dhairyamittal8/fwdmd']]} = [
+   links:[['Live App','https://fwdmd-brown.vercel.app',true],['GitHub','https://github.com/dhairyamittal8/fwdmd']]}
+];
+
+const EXTRA_WORK = [
   {id:'ladder-holdout', title:'ladder-holdout', year:'Dec 2026 – Present', status:['live','0% false alarm'], cat:['data'],
    line:'Statistical validation tool testing whether a predictive model genuinely beats the market.',
    tags:['Python','Statistics','Validation'],
@@ -573,7 +578,9 @@ const PROJECTS = [
    ],
    stats:[['0%','false-alarm rate'],['25–42%','false alarms in common tests']],
    points:['Built in Python to audit whether a model\'s apparent edge survives market efficiency checks.'],
-   links:[['View on GitHub','https://github.com/dhairyamittal8/ladder-holdout',true]]}, title:'CIS Voting & RFID Systems', year:'Jun 2025 – May 2026', status:['live','Deployed'], cat:['web'],
+   links:[['View on GitHub','https://github.com/dhairyamittal8/ladder-holdout',true]]},
+
+  {id:'cis-systems', title:'CIS Voting & RFID Systems', year:'Jun 2025 – May 2026', status:['live','Deployed'], cat:['web'],
    line:'School-wide council election voting platform (~150 students) and RFID attendance system.',
    tags:['Systems','RFID','Student Council'],
    role:'Technical Advisor · Student Council, Calcutta International School',
