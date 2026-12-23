@@ -123,10 +123,18 @@ nav.top .wrap{display:flex;align-items:center;gap:20px;height:60px}
   .hero h1 em{background:linear-gradient(120deg,var(--accent) 0%,var(--accent-2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 }
 .hero p.lede{margin-top:22px;color:var(--ink-2);font-size:1.08rem;max-width:58ch}
-.hero .photo-ring{width:148px;height:148px;border-radius:50%;padding:3px;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:var(--shadow-hi);flex-shrink:0}
-.hero .photo-wrap{width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--bg-2)}
-.hero .photo{width:100%;height:100%;object-fit:cover;object-position:center 18%;transform:scale(1.06);transition:transform .5s}
+.hero .avatar-col{display:flex;flex-direction:column;align-items:center;gap:10px;flex-shrink:0}
+.hero .photo-ring{width:154px;height:154px;border-radius:50%;padding:3px;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:var(--shadow-hi);flex-shrink:0;cursor:pointer;perspective:600px}
+.hero .photo-wrap{width:100%;height:100%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 30%, color-mix(in srgb,var(--accent-2) 22%, var(--bg-2)), var(--bg-2));position:relative}
+.hero .photo{width:100%;height:100%;object-fit:cover;object-position:center 18%;transform:scale(1.06);transition:transform .5s,opacity .3s}
 .hero .photo-ring:hover .photo{transform:scale(1.09)}
+.hero .avatar-svg{width:100%;height:100%;display:block;transition:opacity .3s}
+.hero .photo-wrap[data-mode="avatar"] .photo{opacity:0;pointer-events:none;position:absolute;inset:0}
+.hero .photo-wrap[data-mode="photo"] .avatar-svg{opacity:0;pointer-events:none;position:absolute;inset:0}
+.mode-pill{font-family:var(--mono);font-size:.68rem;color:var(--ink-3);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer;transition:color .2s,border-color .2s}
+.mode-pill:hover{color:var(--ink);border-color:var(--accent)}
+#av-lids{transform-origin:center 94px;transition:transform .09s ease-in-out}
+#av-lids.blink{transform:scaleY(1)!important}
 .status{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;color:var(--ink-2);font-size:.88rem}
 .status a{border-bottom:1px solid var(--line-2);transition:color .2s,border-color .2s}
 .status a:hover{color:var(--accent);border-color:var(--accent)}
@@ -139,7 +147,7 @@ nav.top .wrap{display:flex;align-items:center;gap:20px;height:60px}
 .btn:active{transform:translateY(1px)}
 .btn.primary{background:linear-gradient(135deg,var(--ink) 0%,color-mix(in srgb,var(--ink) 78%,var(--accent)) 100%);color:var(--bg);border-color:transparent}
 .btn.primary:hover{opacity:.92}
-@media (max-width:640px){.hero{grid-template-columns:1fr}.hero .photo-ring{order:-1;width:92px;height:92px}}
+@media (max-width:640px){.hero{grid-template-columns:1fr}.hero .avatar-col{order:-1;align-items:flex-start}.hero .photo-ring{width:104px;height:104px}}
 
 /* ---------- stats strip ---------- */
 .strip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin:24px 0 0;background:var(--grad-panel);border-radius:14px;padding:0 18px;backdrop-filter:blur(8px)}
@@ -353,10 +361,64 @@ dialog.cmd::backdrop{background:rgba(10,12,18,.38);backdrop-filter:blur(2px)}
         <a class="btn" href="mailto:dhmittal@davidson.edu">Get in touch</a>
       </div>
     </div>
-    <div class="photo-ring rv">
-      <div class="photo-wrap">
-        <img class="photo" src="assets/dhairya.jpg" alt="Portrait of Dhairya Mittal" width="142" height="142">
+    <div class="avatar-col rv">
+      <div class="photo-ring" id="avatarRing" title="Move cursor to interact · Click to switch photo/avatar">
+        <div class="photo-wrap" id="avatarWrap" data-mode="avatar">
+          <svg class="avatar-svg" id="avatarSvg" viewBox="0 0 200 200" fill="none" aria-label="Interactive character of Dhairya Mittal">
+            <defs>
+              <radialGradient id="avBg" cx="50%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#f59e0b" stop-opacity=".28"/>
+                <stop offset="100%" stop-color="#2451e6" stop-opacity=".14"/>
+              </radialGradient>
+              <linearGradient id="avSkin" x1="100" y1="54" x2="100" y2="146" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#d8a27c"/>
+                <stop offset="100%" stop-color="#be845d"/>
+              </linearGradient>
+              <linearGradient id="avBlazer" x1="40" y1="140" x2="160" y2="205" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1e3a5f"/>
+                <stop offset="100%" stop-color="#11223a"/>
+              </linearGradient>
+            </defs>
+            <rect width="200" height="200" fill="url(#avBg)"/>
+            <g id="av-body">
+              <path d="M26 205c6-38 30-56 74-56s68 18 74 56H26Z" fill="url(#avBlazer)"/>
+              <path d="M77 150l23 48 23-48" fill="#2b3445"/>
+              <path d="M72 150l19 42M128 150l-19 42" stroke="#b9834e" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M84 146h32l-16 20-16-20Z" fill="#374151"/>
+              <rect x="86" y="128" width="28" height="26" rx="12" fill="#b37852"/>
+            </g>
+            <g id="av-head">
+              <ellipse cx="64" cy="99" rx="7" ry="11" fill="#be845d"/>
+              <ellipse cx="136" cy="99" rx="7" ry="11" fill="#be845d"/>
+              <path d="M66 86c0-24 15-36 34-36s34 12 34 36v14c0 22-15 36-34 36s-34-14-34-36V86Z" fill="url(#avSkin)"/>
+              <path d="M63 82c0-26 16-42 38-42 20 0 36 14 36 38 0 6-2 11-4 14-2-14-10-22-18-24-8 6-22 8-34 4-8 4-12 10-14 20-2-3-4-6-4-10Z" fill="#18181b"/>
+              <path d="M76 54c10-10 28-12 42-4" stroke="#27272a" stroke-width="3" stroke-linecap="round"/>
+              <g id="av-brows" stroke="#1c1917" stroke-width="3.2" stroke-linecap="round">
+                <path d="M77 83c4-3 10-3 14-1"/>
+                <path d="M109 82c4-2 10-2 14 1"/>
+              </g>
+              <g id="av-eyes">
+                <ellipse cx="85" cy="95" rx="7.5" ry="5.5" fill="#fff"/>
+                <ellipse cx="115" cy="95" rx="7.5" ry="5.5" fill="#fff"/>
+                <g id="av-pupils">
+                  <circle cx="85" cy="95" r="3.6" fill="#1c1917"/>
+                  <circle cx="115" cy="95" r="3.6" fill="#1c1917"/>
+                  <circle cx="86.2" cy="93.6" r="1.2" fill="#fff"/>
+                  <circle cx="116.2" cy="93.6" r="1.2" fill="#fff"/>
+                </g>
+                <g id="av-lids" style="transform:scaleY(0)">
+                  <ellipse cx="85" cy="95" rx="8" ry="6" fill="#be845d"/>
+                  <ellipse cx="115" cy="95" rx="8" ry="6" fill="#be845d"/>
+                </g>
+              </g>
+              <path d="M98 97c-1 6-2 10 2 11 3 1 5-1 5-2" stroke="#9f6743" stroke-width="2" stroke-linecap="round"/>
+              <path d="M89 118c7 5 15 5 22 0" stroke="#7c4730" stroke-width="2.6" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <img class="photo" src="assets/dhairya.jpg" alt="Portrait of Dhairya Mittal" width="148" height="148">
+        </div>
       </div>
+      <button class="mode-pill" id="toggleAvatar" type="button" aria-label="Switch between interactive avatar and real photo">View photo</button>
     </div>
   </header>
 
@@ -926,6 +988,44 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
     requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
+
+  /* ---------- cursor-tracking character ---------- */
+  const avRing = document.getElementById('avatarRing'), avWrap = document.getElementById('avatarWrap'), avBtn = document.getElementById('toggleAvatar');
+  const avHead = document.getElementById('av-head'), avPupils = document.getElementById('av-pupils'), avBrows = document.getElementById('av-brows'), avLids = document.getElementById('av-lids');
+  let ax = 0, ay = 0, tx = 0, ty = 0;
+  function toggleAvatarMode(){
+    const next = avWrap.dataset.mode === 'avatar' ? 'photo' : 'avatar';
+    avWrap.dataset.mode = next;
+    avBtn.textContent = next === 'avatar' ? 'View photo' : 'Interactive avatar';
+  }
+  avRing.addEventListener('click', toggleAvatarMode);
+  avBtn.addEventListener('click', toggleAvatarMode);
+  addEventListener('pointermove', e => {
+    const r = avRing.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    tx = Math.max(-1, Math.min(1, (e.clientX - cx) / 360));
+    ty = Math.max(-1, Math.min(1, (e.clientY - cy) / 320));
+  }, {passive:true});
+  function tickAvatar(){
+    ax += (tx - ax) * 0.12;
+    ay += (ty - ay) * 0.12;
+    if(avWrap.dataset.mode === 'avatar'){
+      avHead.style.transform = `translate(${(ax*5).toFixed(2)}px, ${(ay*4).toFixed(2)}px) rotate(${(ax*3).toFixed(2)}deg)`;
+      avHead.style.transformOrigin = '100px 100px';
+      avPupils.style.transform = `translate(${(ax*3.2).toFixed(2)}px, ${(ay*2.4).toFixed(2)}px)`;
+      avBrows.style.transform = `translateY(${(ay*1.6 - Math.abs(ax)*1.2).toFixed(2)}px)`;
+      avRing.style.transform = `perspective(600px) rotateY(${(ax*7).toFixed(2)}deg) rotateX(${(-ay*7).toFixed(2)}deg)`;
+    }else{
+      avRing.style.transform = '';
+    }
+    requestAnimationFrame(tickAvatar);
+  }
+  requestAnimationFrame(tickAvatar);
+  setInterval(() => {
+    if(avWrap.dataset.mode !== 'avatar') return;
+    avLids.classList.add('blink');
+    setTimeout(() => avLids.classList.remove('blink'), 130);
+  }, 4200);
 }
 </script>
 </body>
