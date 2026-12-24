@@ -1,4 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#141414"/>
-  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#fbfbf9" font-family="Georgia, serif" font-size="26" letter-spacing="-0.5">DM</text>
+  <defs>
+    <radialGradient id="g" cx="50%" cy="30%" r="76%">
+      <stop offset="0%" stop-color="#ff8a3d"/>
+      <stop offset="55%" stop-color="#d94e0c"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#09090b"/>
+  <rect x="3" y="3" width="58" height="58" rx="13" fill="url(#g)" fill-opacity=".92"/>
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#faf7f2" font-family="system-ui,-apple-system,sans-serif" font-weight="800" font-size="24" letter-spacing="-1">DM</text>
 </svg>
