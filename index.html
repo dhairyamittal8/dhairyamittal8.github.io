@@ -184,16 +184,19 @@ nav.top.scrolled .nav-cta:hover{background-color:var(--accent-hi);border-color:v
 #shaderHero{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
 
 .hero-backdrop{
-  position:absolute; left:50%; top:29%; transform:translate(-50%,-50%);
+  position:absolute; left:50%; top:26.5%; transform:translate(-50%,-50%);
   z-index:1; pointer-events:none; user-select:none; text-align:center; width:100%; padding:0 24px;
   will-change:transform;
 }
 .backdrop-word{
   font-family:var(--display); font-weight:800;
-  font-size:clamp(4rem, 12.6vw, 12.2rem);
+  font-size:clamp(3.9rem, 12.2vw, 11.8rem);
   line-height:.86; letter-spacing:-.04em; text-transform:uppercase;
-  color:rgba(255,244,224,.21);
+  color:rgba(255,244,224,.22);
   white-space:nowrap;
+}
+.backdrop-word--split{
+  display:flex; justify-content:space-between; width:min(94vw, 1120px); margin:6px auto 0;
 }
 .stage::after{
   content:""; position:absolute; left:0; right:0; bottom:0; height:225px; pointer-events:none; z-index:3;
@@ -265,8 +268,9 @@ nav.top.scrolled .nav-cta:hover{background-color:var(--accent-hi);border-color:v
 @media (max-width:960px){
   .stage{height:auto;min-height:100svh;max-height:none}
   .stage::after{height:440px;background:linear-gradient(180deg, rgba(9,9,11,0) 0%, rgba(9,9,11,.88) 42%, #09090b 100%)}
-  .hero-backdrop{top:24%}
+  .hero-backdrop{top:22%}
   .backdrop-word{font-size:19.5vw}
+  .backdrop-word--split{justify-content:center;width:auto}
   .hero-inner{padding-top:78px;padding-bottom:32px;justify-content:flex-start}
   .character-stage{position:relative;left:auto;bottom:auto;transform:none;align-self:center;margin-top:8px;margin-bottom:-44px}
   .char-rig{width:min(380px, 84vw)}
@@ -341,6 +345,12 @@ section.band{padding:68px 0 0}
 .bfill{height:100%;border-radius:999px;background:var(--accent)}
 .bfill.ok{background:var(--ok)}
 .bfill.warn{background:var(--warn)}
+.tie-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:8px 11px;border-radius:8px;background-color:var(--surface);border:1px solid var(--line);
+  font-size:.8rem;color:var(--ink-2);
+}
+.tie-row b{font-family:var(--mono);font-weight:500;color:var(--ok);font-variant-numeric:tabular-nums}
 
 .lang-sample{font-size:.86rem;color:var(--ink-2);line-height:1.48;padding:9px 11px;border-radius:8px;background-color:var(--surface);border:1px solid var(--line)}
 .lang-sample strong{color:var(--ok);font-family:var(--mono);font-size:.74rem;display:block;margin-top:4px}
@@ -412,10 +422,11 @@ section.band{padding:68px 0 0}
 .paper-finding strong{color:var(--ink)}
 .paper-box{
   padding:14px 16px; border-radius:12px; background-color:var(--bg-2); border:1px solid var(--line);
-  display:flex; align-items:center; justify-content:space-between; gap:14px;
+  display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
 }
 .paper-box b{font-family:var(--head);font-weight:600;font-size:1.02rem;color:var(--accent-hi)}
 .paper-box span{display:block;font-size:.83rem;color:var(--ink-3);margin-top:2px}
+.paper-links{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 @media (max-width:560px){.paper-kpis{grid-template-columns:1fr}}
 
 .ledger{border-top:1px solid var(--line);display:flex;flex-direction:column}
@@ -519,12 +530,13 @@ dialog.cmd::backdrop{background:rgba(4,4,6,.62);backdrop-filter:blur(3px)}
   .fcard,.bcard,.lrow,.paper,.sheet,.char-rig{transition:none;animation:none}
 }
 @media print{
-  body{background:#fff;color:#111;font-size:11pt}
+  :root{--bg:#fff;--bg-2:#f8f6f2;--surface:#fff;--surface-2:#f8f6f2;--ink:#111;--ink-2:#333;--ink-3:#555;--line:#ddd;--line-2:#ccc;--accent:#b83804;--accent-hi:#b83804;--ok:#0f5c2d}
+  body{background:#fff;color:#111;font-size:10.5pt}
   nav.top,.hero-actions,.filters,.contact,footer,dialog,.toast,.hero-backdrop{display:none!important}
   .stage{height:auto;min-height:auto;background:#fff;color:#111;border-bottom:1px solid #ddd}
   .stage::after,#shaderHero{display:none}
   .character-stage{position:static;transform:none;margin:0 auto}
-  .hero-lead,.hero-title,.hero-title span{color:#111;text-shadow:none}
+  .hero-lead,.hero-title,.hero-title span,.hero-meta{color:#111;background:transparent;border-color:#ddd;text-shadow:none}
   .js .rv{opacity:1!important;transform:none!important}
 }
 </style>
@@ -554,7 +566,7 @@ dialog.cmd::backdrop{background:rgba(4,4,6,.62);backdrop-filter:blur(3px)}
   <canvas id="shaderHero" aria-hidden="true"></canvas>
   <div class="hero-backdrop" id="heroBackdrop" aria-hidden="true">
     <div class="backdrop-word">DHAIRYA</div>
-    <div class="backdrop-word">MITTAL</div>
+    <div class="backdrop-word backdrop-word--split"><span>MIT</span><span>TAL</span></div>
   </div>
   <div class="wrap hero-inner">
     <div class="character-stage" title="Click (or press V) to toggle 3D AI character / real photo">
@@ -650,6 +662,7 @@ dialog.cmd::backdrop{background:rgba(4,4,6,.62);backdrop-filter:blur(3px)}
       <button class="btn primary" id="copyEmail">Copy email</button>
       <a class="btn" href="https://www.linkedin.com/in/dhairya-mittal-95b875219/" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="btn" href="https://github.com/dhairyamittal8" target="_blank" rel="noopener">GitHub ↗</a>
+      <button class="btn" type="button" onclick="window.print()">Print / Save PDF</button>
     </div>
   </section>
 
@@ -808,7 +821,7 @@ const ITEMS = [
    kpis:[['1st of 5','published first author'],['1–5 day','volatility forecast window'],['Euronext 100','high-freq empirical data']],
    points:['Also authored technical campus reporting in The Davidsonian ("PHP vulnerabilities shut down Moodle", Nov 4, 2026).'],
    tags:['First Author','ECB NLP','Regressions','The Davidsonian'],
-   links:[]},
+   links:[['Read Paper PDF','https://www.ijfmr.com/papers/2025/5/52708.pdf',true],['IJFMR Record','https://www.ijfmr.com/research-paper.php?id=52708'],['The Davidsonian Article','https://thedavidsonian.news/2956/news/php-vulnerabilities-shut-down-moodle/']]},
 
   {id:'iro', kind:'track', title:'International Research Olympiad', role:'Semifinalist & Honor Roll', year:'2025',
    metric:'#58 of 5,800 · Top 1%', sub:'Ranked 58th globally across 5,800 science & analysis entrants',
@@ -880,7 +893,7 @@ function renderFlagshipVisual(id){
         </div>
       </div>
       ${isModel ? `<div class="bar-rows">
-        <div class="brow"><div class="brow-top"><span>Log-Pool Ensemble vs Pinnacle Open (22,956 matches)</span><b>1.0099 tie</b></div><div class="btrack"><div class="bfill ok" style="width:94%"></div></div></div>
+        <div class="tie-row"><span>Log-Pool Ensemble vs Pinnacle Open (22,956 matches)</span><b>1.0099 = 1.0099 (Tie)</b></div>
         <div class="brow"><div class="brow-top"><span>Line Shopping Beat Close (193 held-out bets)</span><b>72.5% (+4.9% CLV)</b></div><div class="btrack"><div class="bfill" style="width:72.5%"></div></div></div>
       </div>` : `<div class="bar-rows">
         <div class="brow"><div class="brow-top"><span>Common p-value / de-vig backtest traps (false edge)</span><b>25–42% false</b></div><div class="btrack"><div class="bfill warn" style="width:42%"></div></div></div>
@@ -948,10 +961,7 @@ document.querySelector('.filters').addEventListener('click', e => {
 const fgrid = document.getElementById('flagshipGrid');
 fgrid.addEventListener('click', e => {
   const qm = e.target.closest('[data-qmode]'); if(qm){ quantMode = qm.dataset.qmode; renderFlagships(); return; }
-  const fl = e.target.closest('[data-fwd]'); if(fl){ fwdLang = fl.dataset.fwd; renderFlagships(); return; }
-  if(e.target.closest('a,button')) return;
-  const card = e.target.closest('[data-card-open]');
-  if(card) openItem(card.dataset.cardOpen);
+  const fl = e.target.closest('[data-fwd]'); if(fl){ fwdLang = fl.dataset.fwd; renderFlagships(); }
 });
 
 /* ---------- Ventures & Track Record ---------- */
@@ -969,7 +979,7 @@ document.getElementById('bentoGrid').innerHTML = VENTURES.map(v => `
   </button>`).join('');
 
 document.getElementById('trackWrap').innerHTML = `
-  <button class="paper" type="button" data-open="${PAPER.id}">
+  <article class="paper" data-card-open="${PAPER.id}">
     <div>
       <span class="badge ${PAPER.badge[0]}">${PAPER.badge[1]} · ${PAPER.year}</span>
       <h3>${PAPER.title}</h3>
@@ -981,11 +991,18 @@ document.getElementById('trackWrap').innerHTML = `
       </div>
       <div class="paper-finding"><strong>Empirical finding:</strong> Dovish ECB rate and QE communication correlates with elevated short-term volatility under high inflationary conditions.</div>
     </div>
-    <div class="paper-box">
-      <div><b>Plus: The Davidsonian (Nov 2026)</b><span>"PHP vulnerabilities shut down Moodle" · Technical feature</span></div>
-      <span class="mono" style="color:var(--accent-hi);white-space:nowrap">Inspect →</span>
+    <div>
+      <div class="paper-box">
+        <div><b>Plus: The Davidsonian (Nov 2026)</b><span>"PHP vulnerabilities shut down Moodle" · Technical feature</span></div>
+        <a class="fc-ext" href="https://thedavidsonian.news/2956/news/php-vulnerabilities-shut-down-moodle/" target="_blank" rel="noopener">Read article ↗</a>
+      </div>
+      <div class="paper-links">
+        <a class="fc-ext" href="https://www.ijfmr.com/papers/2025/5/52708.pdf" target="_blank" rel="noopener">Paper PDF ↗</a>
+        <a class="fc-ext" href="https://www.ijfmr.com/research-paper.php?id=52708" target="_blank" rel="noopener">IJFMR Record ↗</a>
+        <button class="fc-open" type="button" data-open="${PAPER.id}">Full dossier →</button>
+      </div>
     </div>
-  </button>
+  </article>
   <div class="ledger">
     ${TRACK_HONORS.map(t => `
       <button class="lrow" type="button" data-open="${t.id}">
@@ -1040,7 +1057,10 @@ function closePanel(push=true){
 }
 document.addEventListener('click', e => {
   const trigger = e.target.closest('[data-open]');
-  if(trigger){ if(e.metaKey||e.ctrlKey||e.shiftKey||e.button) return; e.preventDefault(); openItem(trigger.dataset.open); }
+  if(trigger){ if(e.metaKey||e.ctrlKey||e.shiftKey||e.button) return; e.preventDefault(); openItem(trigger.dataset.open); return; }
+  if(e.target.closest('a,button,input')) return;
+  const card = e.target.closest('[data-card-open]');
+  if(card) openItem(card.dataset.cardOpen);
 });
 sheet.addEventListener('click', e => {
   if(e.target.closest('[data-close]')) closePanel();
