@@ -1011,6 +1011,69 @@ document.getElementById('trackWrap').innerHTML = `
       </button>`).join('')}
   </div>`;
 
+/* ---------- Privacy-First Visitor Analytics (Ready for GoatCounter / Cloudflare / GA4) ---------- */
+const DM_ANALYTICS = {
+  goatcounterCode: '', // Recommended (free, cookie-free): paste your site code, e.g. 'dhairyamittal8'
+  cloudflareToken: '', // Optional: Cloudflare Web Analytics beacon token
+  ga4Id: '',           // Optional: Google Analytics 4 Measurement ID, e.g. 'G-XXXXXXXXXX'
+  respectDnt: true
+};
+const __dmEvents = window.__dmEvents = [];
+const __isLocal = /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname) || location.protocol === 'file:';
+const __dnt = DM_ANALYTICS.respectDnt && (navigator.doNotTrack === '1' || window.doNotTrack === '1');
+function __loadScript(src, attrs={}){
+  const s = document.createElement('script'); s.async = true; s.src = src;
+  for(const [k,v] of Object.entries(attrs)) s.setAttribute(k, v);
+  document.head.appendChild(s);
+}
+if(!__isLocal && !__dnt){
+  if(DM_ANALYTICS.goatcounterCode){
+    window.goatcounter = window.goatcounter || { no_onload: false };
+    __loadScript('https://gc.zgo.at/count.js', { 'data-goatcounter': `https://${DM_ANALYTICS.goatcounterCode}.goatcounter.com/count` });
+  }
+  if(DM_ANALYTICS.cloudflareToken){
+    __loadScript('https://static.cloudflareinsights.com/beacon.min.js', { 'data-cf-beacon': JSON.stringify({ token: DM_ANALYTICS.cloudflareToken }) });
+  }
+  if(DM_ANALYTICS.ga4Id){
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', DM_ANALYTICS.ga4Id, { anonymize_ip: true });
+    __loadScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(DM_ANALYTICS.ga4Id)}`);
+  }
+}
+function dmTrack(name, detail=''){
+  const entry = { event: name, detail: String(detail || ''), path: location.pathname + location.hash, ts: Date.now() };
+  __dmEvents.push(entry);
+  if(__dmEvents.length > 100) __dmEvents.shift();
+  if(__isLocal || __dnt) return;
+  if(DM_ANALYTICS.goatcounterCode && window.goatcounter && typeof window.goatcounter.count === 'function'){
+    window.goatcounter.count({ path: `event/${name}${detail ? '/' + detail : ''}`, title: `${name}${detail ? ': ' + detail : ''}`, event: true });
+  }
+  if(DM_ANALYTICS.ga4Id && typeof window.gtag === 'function'){
+    window.gtag('event', name, detail ? { label: String(detail) } : {});
+  }
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href]');
+  if(!a) return;
+  const href = a.getAttribute('href') || '';
+  if(/^mailto:/i.test(href)){ dmTrack('email_link', href.replace(/^mailto:/i,'')); return; }
+  if(/^https?:\/\//i.test(href)){
+    try{
+      const u = new URL(href);
+      if(u.origin !== location.origin) dmTrack('outbound', u.hostname + (u.pathname === '/' ? '' : u.pathname.slice(0,40)));
+    }catch(err){}
+  }
+});
+const contactEl = document.getElementById('contact');
+if(contactEl){
+  const contactSpy = new IntersectionObserver(es => {
+    if(es[0].isIntersecting){ dmTrack('scroll_contact'); contactSpy.disconnect(); }
+  }, { threshold: 0.25 });
+  contactSpy.observe(contactEl);
+}
+
 /* ---------- Slide-Over Dossier Dialog ---------- */
 const panel = document.getElementById('panel'), sheet = document.getElementById('sheet');
 let current = null, lastFocused = null;
@@ -1047,6 +1110,7 @@ function openItem(id, push=true){
   const h = `#dossier/${p.id}`;
   if(push && location.hash !== h) history.pushState({id:p.id}, '', h);
   document.title = `${p.title} · Dhairya Mittal`;
+  dmTrack('dossier_open', p.id);
 }
 function closePanel(push=true){
   if(!panel.open) return;
@@ -1095,7 +1159,7 @@ function renderCmd(){
   results.innerHTML = shown.length ? shown.map((e,i)=>`<li role="option" data-i="${i}" aria-selected="${i===sel}"><span class="ic">${e.ic}</span>${esc(e.t)}<small>${esc(e.sub)}</small></li>`).join('') : `<div class="empty">No matches for “${esc(q.value)}”.</div>`;
   results.querySelector('[aria-selected="true"]')?.scrollIntoView({block:'nearest'});
 }
-function openCmd(){ if(panel.open) closePanel(); q.value=''; sel=0; renderCmd(); cmd.showModal(); q.focus(); }
+function openCmd(){ if(panel.open) closePanel(); q.value=''; sel=0; renderCmd(); cmd.showModal(); q.focus(); dmTrack('cmd_open'); }
 function runSel(i=sel){ const e = shown[i]; if(!e) return; cmd.close(); e.run(); }
 q.addEventListener('input', ()=>{ sel=0; renderCmd(); });
 q.addEventListener('keydown', e => {
@@ -1130,12 +1194,13 @@ function toggleTheme(){
   root.dataset.theme = isDark() ? 'light' : 'dark';
   syncThemeMeta();
   try{ localStorage.setItem('theme', root.dataset.theme); }catch(e){}
+  dmTrack('theme_toggle', root.dataset.theme);
 }
 document.getElementById('theme').addEventListener('click', toggleTheme);
 const toastEl = document.getElementById('toast'); let tt;
 function toast(m){ toastEl.textContent=m; toastEl.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>toastEl.classList.remove('on'),1900); }
 function copy(text, msg){ (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(()=>toast(msg), ()=>toast(text)); }
-document.getElementById('copyEmail').addEventListener('click', ()=>copy('dhmittal@davidson.edu','Email copied: dhmittal@davidson.edu'));
+document.getElementById('copyEmail').addEventListener('click', ()=>{ copy('dhmittal@davidson.edu','Email copied: dhmittal@davidson.edu'); dmTrack('copy_email'); });
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 const nav = document.getElementById('nav'), stage = document.getElementById('top'), backdrop = document.getElementById('heroBackdrop');
@@ -1183,6 +1248,7 @@ function toggleAvatarMode(){
   avBtn.textContent = next === 'avatar' ? 'View real photo' : '3D character';
   charImg.alt = next === 'photo' ? 'Portrait of Dhairya Mittal' : '3D stylized character of Dhairya Mittal looking ahead';
   syncAvatarSrc();
+  dmTrack('avatar_toggle', next);
 }
 avBtn.addEventListener('click', toggleAvatarMode);
 charRig.addEventListener('click', toggleAvatarMode);
